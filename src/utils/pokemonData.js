@@ -1,5 +1,7 @@
 export const STORAGE_KEY = "pokemon-favorites";
 export const API_BASE = "https://pokeapi.co/api/v2";
+const POKEMON_CACHE_KEY = "pokemon-list-cache-v1";
+const POKEMON_CACHE_TTL = 24 * 60 * 60 * 1000;
 
 export const MOCK_POKEMON = [
   {
@@ -119,6 +121,19 @@ export const normalizePokemon = (details) => ({
 
 export const fetchPokemonList = async () => {
   try {
+    const cached = JSON.parse(localStorage.getItem(POKEMON_CACHE_KEY) ?? "null");
+    if (
+      Array.isArray(cached?.data) &&
+      Number.isFinite(cached.expiresAt) &&
+      cached.expiresAt > Date.now()
+    ) {
+      return cached.data;
+    }
+  } catch {
+    // Ignore unavailable storage or invalid cached data and fetch fresh data.
+  }
+
+  try {
     const response = await fetch(`${API_BASE}/pokemon?limit=151`);
 
     if (!response.ok) {
@@ -138,6 +153,18 @@ export const fetchPokemonList = async () => {
         return normalizePokemon(details);
       }),
     );
+
+    try {
+      localStorage.setItem(
+        POKEMON_CACHE_KEY,
+        JSON.stringify({
+          data: detailedPokemon,
+          expiresAt: Date.now() + POKEMON_CACHE_TTL,
+        }),
+      );
+    } catch {
+      // Storage may be unavailable or full; the fetched data is still usable.
+    }
 
     return detailedPokemon;
   } catch {
