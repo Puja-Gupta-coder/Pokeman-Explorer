@@ -2,6 +2,8 @@
 
 Pokémon Explorer is a custom React project built for the final project stage. It uses the public PokeAPI to display Pokémon data, supports search and filtering, and includes a favorites feature using local storage.
 
+Project pitch link: https://www.loom.com/share/b159fad43f404c1c97359feb062af961
+
 ## Features
 
 - Search Pokémon by name
@@ -33,19 +35,19 @@ npm run dev
 npm run build
 ```
 
-## Deployment options
+## Deployment
 
-This project is ready to deploy to services such as:
+The project is configured for GitHub Pages. Push changes to the
+`stage-1-frontend-and-api` branch to run the deployment workflow in the GitHub
+Actions tab. In the repository settings, set **Pages → Build and deployment →
+Source** to **GitHub Actions**.
 
-- Vercel
-- Netlify
+Expected site URL after the first successful deployment:
+https://puja-gupta-coder.github.io/Pokeman-Explorer/
 
-Typical deployment steps:
-
-1. Push the project to GitHub.
-2. Import the repository into Vercel or Netlify.
-3. Select the project root.
-4. Deploy using the default Vite build settings.
+Pokémon data is cached in the browser for 24 hours after it is fetched, reducing
+repeat PokeAPI requests from that browser. The initial fetch still requests
+details for the full list.
 
 ## Project note
 
